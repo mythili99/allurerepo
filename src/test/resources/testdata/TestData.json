@@ -1,0 +1,111 @@
+{
+  "apiTests": {
+    "userTests": [
+      {
+        "testCaseId": "API_TC001",
+        "execute": "Y",
+        "endpoint": "/users/1",
+        "method": "GET",
+        "expectedStatus": 200,
+        "expectedFields": ["id", "name", "email"],
+        "description": "Get user by ID 1"
+      },
+      {
+        "testCaseId": "API_TC002",
+        "execute": "Y",
+        "endpoint": "/users",
+        "method": "POST",
+        "expectedStatus": 201,
+        "requestBody": {
+          "name": "John Doe",
+          "email": "john.doe@example.com"
+        },
+        "description": "Create new user"
+      }
+    ],
+    "postTests": [
+      {
+        "testCaseId": "API_TC003",
+        "execute": "Y",
+        "endpoint": "/posts/1",
+        "method": "GET",
+        "expectedStatus": 200,
+        "expectedFields": ["id", "title", "body"],
+        "description": "Get post by ID 1"
+      }
+    ]
+  },
+  "uiTests": {
+    "searchTests": [
+      {
+        "testCaseId": "UI_TC001",
+        "execute": "Y",
+        "searchTerm": "Selenium",
+        "expectedResult": "Selenium",
+        "description": "Basic search functionality"
+      },
+      {
+        "testCaseId": "UI_TC002",
+        "execute": "Y",
+        "searchTerm": "TestNG",
+        "expectedResult": "TestNG",
+        "description": "TestNG search"
+      },
+      {
+        "testCaseId": "UI_TC003",
+        "execute": "N",
+        "searchTerm": "Cucumber",
+        "expectedResult": "Cucumber",
+        "description": "Skipped test"
+      }
+    ],
+    "loginTests": [
+      {
+        "testCaseId": "UI_TC004",
+        "execute": "Y",
+        "username": "testuser",
+        "password": "testpass",
+        "expectedResult": "Dashboard",
+        "description": "Valid login"
+      },
+      {
+        "testCaseId": "UI_TC005",
+        "execute": "Y",
+        "username": "invaliduser",
+        "password": "invalidpass",
+        "expectedResult": "Error",
+        "description": "Invalid login"
+      }
+    ]
+  },
+  "dbTests": {
+    "userValidation": [
+      {
+        "testCaseId": "DB_TC001",
+        "execute": "Y",
+        "table": "users",
+        "query": "SELECT * FROM users WHERE id = ?",
+        "parameters": [1],
+        "expectedCount": 1,
+        "description": "Validate user exists"
+      }
+    ]
+  },
+  "environmentData": {
+    "qa": {
+      "baseUrl": "https://qa.example.com",
+      "apiUrl": "https://api.qa.example.com",
+      "dbUrl": "jdbc:mysql://qa-db.example.com:3306/qa_testdb"
+    },
+    "staging": {
+      "baseUrl": "https://staging.example.com",
+      "apiUrl": "https://api.staging.example.com",
+      "dbUrl": "jdbc:mysql://staging-db.example.com:3306/staging_testdb"
+    },
+    "prod": {
+      "baseUrl": "https://www.example.com",
+      "apiUrl": "https://api.example.com",
+      "dbUrl": "jdbc:mysql://prod-db.example.com:3306/prod_testdb"
+    }
+  }
+}

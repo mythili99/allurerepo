@@ -1,0 +1,20 @@
+# This is a placeholder for an Excel file
+# In a real scenario, this would be an actual .xlsx file with the following structure:
+#
+# Sheet: TestData
+# Columns: TestCaseId | Execute | SearchTerm | ExpectedResult | TestType | Priority | Category
+# Rows:
+# TC_001 | Y | Selenium | Selenium | Functional | High | UI
+# TC_002 | Y | TestNG | TestNG | Functional | High | UI
+# TC_003 | N | Cucumber | Cucumber | Functional | Medium | UI
+# TC_004 | Y | REST API | API | API | High | API
+# TC_005 | Y | Database Testing | Database | Database | Medium | DB
+# TC_006 | Y | Mobile Testing | Mobile | Functional | Medium | UI
+# TC_007 | N | Performance Test | Performance | Performance | Low | Performance
+# TC_008 | Y | Security Testing | Security | Security | High | Security
+# TC_009 | Y | DevOps | DevOps | Functional | Medium | DevOps
+# TC_010 | Y | Cloud Computing | Cloud | Functional | Medium | Cloud
+#
+# The Execute flag controls which test cases should run:
+# Y = Execute the test case
+# N = Skip the test case
